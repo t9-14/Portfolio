@@ -47,6 +47,7 @@ export default function Home() {
             <div className="about-copy" data-reveal>
               <p>I’m Justin, a full-stack developer who also works on UI/UX and visual design.</p>
               <p>For Yiyo’s Corner, I built a website for customers and a separate register for the shop. On the CoopGuard team, I focused on the app’s interface, visual identity, and pitch materials. I like working on both sides of a project: what people see and what needs to happen behind the screen.</p>
+              <p>After graduation, I’m interested in junior full-stack and frontend roles where I can build software and contribute to interface design.</p>
             </div>
           </section>
 
