@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, Braces, CodeXml, Database, Github, PanelsTopLeft, Plus, Smartphone } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Braces, CodeXml, Database, FileText, Github, Mail, PanelsTopLeft, Plus, Smartphone } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/header";
 import HeroArt from "@/components/hero-art";
@@ -123,7 +123,10 @@ export default function Home() {
             <div className="contact-main" data-reveal>
               <h2 id="contact-title">Let’s talk<span>.</span></h2>
               <div className="contact-links">
-                <a className="action action-outline" href="https://github.com/t9-14"><Github size={19} aria-hidden="true" /> GitHub profile <ArrowUpRight size={17} aria-hidden="true" /></a>
+                <a className="action action-solid" href="mailto:justinmalate999@gmail.com"><Mail size={18} aria-hidden="true" /> Email me</a>
+                <a className="action action-outline" href="/justin-malate-resume.pdf"><FileText size={18} aria-hidden="true" /> View résumé</a>
+                <a className="text-link mono" href="https://www.linkedin.com/in/justin-malate">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a className="text-link mono" href="https://github.com/t9-14"><Github size={17} aria-hidden="true" /> GitHub</a>
               </div>
             </div>
             <div className="footer-bottom"><Wordmark /><a className="text-link mono" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a></div>
