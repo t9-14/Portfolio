@@ -6,6 +6,7 @@ import ProjectMedia from "@/components/project-media";
 import Wordmark from "@/components/wordmark";
 import CoopGuardWork from "@/components/coopguard-work";
 import PosCheckoutFlow from "@/components/pos-checkout-flow";
+import ProjectEvidence from "@/components/project-evidence";
 import { projects } from "@/data/projects";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
@@ -57,6 +58,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
           {project.slug === "yiyos-corner-pos" && <PosCheckoutFlow />}
           {project.slug === "coopguard" && <CoopGuardWork />}
+          <ProjectEvidence slug={project.slug} />
           <Link className="text-link mono detail-back" href="/#project-index"><ArrowLeft size={16} aria-hidden="true" /> Back to project index</Link>
         </article>
       </main>

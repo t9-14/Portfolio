@@ -13,3 +13,4 @@ The homepage pairs an oversized, two-line name with a copper sculpture. Hairline
 - The Yiyo’s Corner Website screenshot was captured from the live café homepage linked by its source repository.
 - The MedSync inventory screenshot was rendered locally from the frontend repository’s staff workspace at commit `90422a1`, with fictional centers, batches, and requests. It contains no live records.
 - CoopGuard uses selected slides and interface crops from the supplied pitch decks, plus the supplied logo variants and motion clip.
+- The POS checkout and inventory screenshots show a sample sale in a local browser session on commit `87446dc`. The MedSync request form uses fictional records from the same local fixture as the dashboard. The café menu was captured from the live site at a phone-sized viewport.

@@ -16,9 +16,9 @@ const specialties = [
 ];
 
 const experience = [
-  { title: "Designing the product and the pitch", project: "CoopGuard", slug: "coopguard", body: "I focused on UI/UX, designed logo variants, and worked on the pitch decks. The case study shows the farmer, technician, and administrator mockups alongside selected slides from both versions." },
-  { title: "Building for the shop floor", project: "Yiyo’s Corner POS", slug: "yiyos-corner-pos", body: "I built checkout, recipe quantities, and ingredient counts into one workflow. When a sale completes, the register deducts the right ingredients from stock." },
-  { title: "Building across frontend and backend", project: "MedSync", slug: "medsync", body: "I worked on an inventory workspace with separate dashboards for staff, managers, and administrators. The Next.js interface and NestJS API live in separate repositories." },
+  { title: "Give each role a different starting point", project: "CoopGuard", slug: "coopguard", body: "The farmer’s overview puts alerts above readings. The technician’s view starts with device setup, and the administrator’s starts with farm registration. Each screen gives its main task the most space instead of giving all three roles the same dashboard." },
+  { title: "Keep an unfinished order from changing stock", project: "Yiyo’s Corner POS", slug: "yiyos-corner-pos", body: "At the register, an order can be put on hold and picked up later. I kept ingredient deductions tied to a completed sale so an unfinished cart doesn’t change the inventory count." },
+  { title: "Clear the batch when the source changes", project: "MedSync", slug: "medsync", body: "A batch picked from one health center might not be available at another. I made the request form clear the old selection and reload availability whenever the source center changes." },
 ];
 
 export default function Home() {
@@ -98,8 +98,8 @@ export default function Home() {
 
           <section className="shell section experience" id="experience" tabIndex={-1} aria-labelledby="experience-title">
             <div className="experience-intro" data-reveal>
-              <h2 id="experience-title">Experience<span>.</span></h2>
-              <p>A closer look at what I’ve built and how it works.</p>
+              <h2 id="experience-title">Project experience<span>.</span></h2>
+              <p>Decisions I made and the problems they address.</p>
             </div>
             <div className="experience-list" data-reveal>
               {experience.map((item) => (
@@ -123,7 +123,6 @@ export default function Home() {
               <h2 id="contact-title">Let’s talk<span>.</span></h2>
               <div className="contact-links">
                 <a className="action action-outline" href="https://github.com/t9-14"><Github size={19} aria-hidden="true" /> GitHub profile <ArrowUpRight size={17} aria-hidden="true" /></a>
-                <a className="text-link mono" href="https://github.com/t9-14?tab=repositories">Source repositories <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
             </div>
             <div className="footer-bottom"><Wordmark /><a className="text-link mono" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a></div>

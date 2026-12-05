@@ -8,7 +8,7 @@ import earlyPitch from "../../assets/coopguard/pitch-early.webp";
 import currentPitch from "../../assets/coopguard/pitch-current.webp";
 
 const workflows = [
-  { title: "Farmer", image: farmer, alt: "Farm overview mockup with a high-temperature alert and readings below it", caption: "See what needs attention first, then check house readings and trends." },
+  { title: "Farmer", image: farmer, alt: "Farm overview mockup with a high-temperature alert and readings below it", caption: "The mockup puts the alert and suggested action above the readings, so the farmer can see what needs attention without scanning every number." },
   { title: "Technician", image: technician, alt: "Device pairing mockup with a farm hub, sensor nodes, and a QR scan control", caption: "Pair the hub and sensor nodes during setup and check their status." },
   { title: "Administrator", image: admin, alt: "Farm registration mockup showing fields for the farm name and address", caption: "Register a farm and prepare owner access before installation." },
 ];

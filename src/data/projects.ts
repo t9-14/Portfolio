@@ -66,7 +66,6 @@ export const projects: readonly Project[] = [
     },
     notes: [
       { title: "Dashboard routes by role", body: "The Next.js app separates the staff, manager, and administrator dashboards. The NestJS backend is maintained separately from the interface." },
-      { title: "Requesting stock from another center", body: "I updated the request form to show available batches from the selected source center. Staff can choose a batch and enter a quantity, then track the request while it awaits review." },
     ],
     links: [
       { label: "Frontend source code", href: "https://github.com/t9-14/Frontend_MedSync" },
