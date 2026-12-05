@@ -1,0 +1,136 @@
+import { ArrowDown, ArrowUp, ArrowUpRight, Braces, CodeXml, Database, Github, PanelsTopLeft, Plus, Smartphone } from "lucide-react";
+import Link from "next/link";
+import Header from "@/components/header";
+import HeroArt from "@/components/hero-art";
+import PortfolioMotion from "@/components/motion";
+import ProjectGallery from "@/components/project-gallery";
+import ProjectMedia from "@/components/project-media";
+import Wordmark from "@/components/wordmark";
+import { featuredProjects } from "@/data/projects";
+
+const specialties = [
+  { title: "Frontend", icon: CodeXml, accent: "copper", text: "Responsive websites and dashboards built with JavaScript, React, and Next.js." },
+  { title: "Backend", icon: Database, accent: "mint", text: "TypeScript APIs and data-backed workflows with NestJS and Supabase." },
+  { title: "Offline apps", icon: Smartphone, accent: "lilac", text: "Android and web workflows that keep working when the connection drops." },
+  { title: "UI/UX", icon: PanelsTopLeft, accent: "copper", text: "Interface mockups, visual identity, and pitch design.", caseStudy: "/projects/coopguard" },
+];
+
+const experience = [
+  { title: "Designing the product and the pitch", project: "CoopGuard", slug: "coopguard", body: "I focused on UI/UX, designed logo variants, and worked on the pitch decks. The case study shows the farmer, technician, and administrator mockups alongside selected slides from both versions." },
+  { title: "Building for the shop floor", project: "Yiyo’s Corner POS", slug: "yiyos-corner-pos", body: "I built checkout, recipe quantities, and ingredient counts into one workflow. When a sale completes, the register deducts the right ingredients from stock." },
+  { title: "Building across frontend and backend", project: "MedSync", slug: "medsync", body: "I worked on an inventory workspace with separate dashboards for staff, managers, and administrators. The Next.js interface and NestJS API live in separate repositories." },
+];
+
+export default function Home() {
+  return (
+    <>
+      <div id="top" tabIndex={-1}>
+        <Header />
+        <main id="main" tabIndex={-1}>
+          <section className="hero shell" aria-labelledby="name">
+            <div className="hero-grid">
+              <div className="hero-copy">
+                <h1 id="name"><span data-hero-enter>Justin</span><span data-hero-enter>Malate<span className="hero-period">.</span></span></h1>
+                <p data-hero-enter className="hero-role mono"><Braces size={18} aria-hidden="true" /> Full-stack developer</p>
+                <p data-hero-enter className="hero-intro">I design and build websites, apps, and the systems behind them.</p>
+                <div data-hero-enter><a className="action action-solid" href="#work">View my work <ArrowUpRight size={19} aria-hidden="true" /></a></div>
+              </div>
+              <HeroArt />
+            </div>
+            <div className="hero-baseline">
+              <a className="scroll-link mono" href="#about"><ArrowDown size={16} aria-hidden="true" /> Scroll to about</a>
+            </div>
+          </section>
+
+          <section className="shell section portfolio-about" id="about" tabIndex={-1} aria-labelledby="about-title">
+            <div className="section-head" data-reveal><h2 id="about-title">About<span>.</span></h2></div>
+            <div className="about-copy" data-reveal>
+              <p>I’m Justin, a full-stack developer who also works on UI/UX and visual design.</p>
+              <p>For Yiyo’s Corner, I built a website for customers and a separate register for the shop. On the CoopGuard team, I focused on the app’s interface, visual identity, and pitch materials. I like working on both sides of a project: what people see and what needs to happen behind the screen.</p>
+            </div>
+          </section>
+
+          <section className="shell section expertise" id="expertise" tabIndex={-1} aria-labelledby="expertise-title">
+            <div className="section-head" data-reveal>
+              <h2 id="expertise-title">Expertise<span>.</span></h2>
+              <p>From the interface people use to the systems that keep it running.</p>
+            </div>
+            <ul className="expertise-grid" data-reveal>
+              {specialties.map(({ title, icon: Icon, accent, text, caseStudy }) => (
+                <li className="specialty" key={title} data-accent={accent}>
+                  <Icon strokeWidth={1.5} size={28} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <div className="tagged-copy">
+                    <span className="mono" aria-hidden="true">&lt;p&gt;</span>
+                    <p>{text}</p>
+                    <span className="mono" aria-hidden="true">&lt;/p&gt;</span>
+                  </div>
+                  {caseStudy && <Link className="text-link mono specialty-link" href={caseStudy}>CoopGuard case study <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="work section" id="work" tabIndex={-1} aria-labelledby="work-title">
+            <div className="shell">
+              <div className="section-head" data-reveal>
+                <h2 id="work-title">Selected<br />work<span>.</span></h2>
+                <a className="text-link mono" href="#project-index">Browse the index <ArrowDown size={16} aria-hidden="true" /></a>
+              </div>
+              <div className="featured-list">
+                {featuredProjects.map((project, index) => (
+                  <article className="featured" data-variant={index === 0 ? "lead" : "alternate"} key={project.slug} data-reveal>
+                    <Link href={`/projects/${project.slug}`} className="featured-picture" aria-label={`View ${project.name} project`}>
+                      <ProjectMedia project={project} sizes="(max-width: 800px) 94vw, (max-width: 1320px) 58vw, 760px" />
+                    </Link>
+                    <div className="featured-copy">
+                      <p className="mono featured-label">Featured / {project.category}</p>
+                      <h3>{project.name}</h3>
+                      <p>{project.role}</p>
+                      <Link className="text-link mono" href={`/projects/${project.slug}`}>View project <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <ProjectGallery />
+            </div>
+          </section>
+
+          <section className="shell section experience" id="experience" tabIndex={-1} aria-labelledby="experience-title">
+            <div className="experience-intro" data-reveal>
+              <h2 id="experience-title">Experience<span>.</span></h2>
+              <p>A closer look at what I’ve built and how it works.</p>
+            </div>
+            <div className="experience-list" data-reveal>
+              {experience.map((item) => (
+                <details className="experience-item" key={item.slug}>
+                  <summary>
+                    <span><span className="experience-title">{item.title}</span><span className="mono experience-project">{item.project}</span></span>
+                    <Plus size={23} strokeWidth={1.5} aria-hidden="true" />
+                  </summary>
+                  <div className="experience-body">
+                    <p>{item.body}</p>
+                    <Link className="text-link mono" href={`/projects/${item.slug}`}>View project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        </main>
+        <footer id="contact" className="contact" tabIndex={-1} aria-labelledby="contact-title">
+          <div className="shell">
+            <div className="contact-main" data-reveal>
+              <h2 id="contact-title">Let’s talk<span>.</span></h2>
+              <div className="contact-links">
+                <a className="action action-outline" href="https://github.com/t9-14"><Github size={19} aria-hidden="true" /> GitHub profile <ArrowUpRight size={17} aria-hidden="true" /></a>
+                <a className="text-link mono" href="https://github.com/t9-14?tab=repositories">Source repositories <ArrowUpRight size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <div className="footer-bottom"><Wordmark /><a className="text-link mono" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a></div>
+          </div>
+        </footer>
+      </div>
+      <PortfolioMotion />
+    </>
+  );
+}
