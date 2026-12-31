@@ -16,6 +16,7 @@ const specialties = [
 ];
 
 const experience = [
+  { title: "Keep rewards reliable without internet", project: "Yiyo’s Loyalty Card", slug: "yiyos-loyalty-card", body: "The Android cashier keeps the local ledger when the connection drops. It checks unique order numbers and the Philippine calendar day before awarding stamps, then syncs to a separate Supabase database. I verified the QR, offline workflow and recovery on a physical phone, and the store phone is configured and working." },
   { title: "Give each role a different starting point", project: "CoopGuard", slug: "coopguard", body: "The farmer’s overview puts alerts above readings. The technician’s view starts with device setup, and the administrator’s starts with farm registration. Each screen gives its main task the most space instead of giving all three roles the same dashboard." },
   { title: "Keep an unfinished order from changing stock", project: "Yiyo’s Corner POS", slug: "yiyos-corner-pos", body: "At the register, an order can be put on hold and picked up later. I kept ingredient deductions tied to a completed sale so an unfinished cart doesn’t change the inventory count." },
   { title: "Test a customer journey before releasing it", project: "Yiyo’s Corner Website", slug: "yiyos-corner-website", body: "The drink selector, menu search, prices and pickup flow were checked independently. The release preserved all 35 products, passed a Netlify preview, and was checked on the live site." },
@@ -33,7 +34,7 @@ export default function Home() {
               <div className="hero-copy">
                 <h1 id="name"><span data-hero-enter>Justin</span><span data-hero-enter>Malate<span className="hero-period">.</span></span></h1>
                 <p data-hero-enter className="hero-role mono"><Braces size={18} aria-hidden="true" /> Full-stack developer</p>
-                <p data-hero-enter className="hero-intro">I design and build websites, apps, and the systems behind them.</p>
+                <p data-hero-enter className="hero-intro">I build responsive interfaces and reliable full-stack applications. Seeking junior full-stack and frontend roles.</p>
                 <div data-hero-enter className="hero-actions"><a className="action action-solid" href="#work">View my work <ArrowUpRight size={19} aria-hidden="true" /></a><a className="action action-outline" href="/justin-malate-resume.pdf"><FileText size={18} aria-hidden="true" /> View résumé</a></div>
               </div>
               <HeroArt />
@@ -47,7 +48,7 @@ export default function Home() {
             <div className="section-head" data-reveal><h2 id="about-title">About<span>.</span></h2></div>
             <div className="about-copy" data-reveal>
               <p>I’m Justin, a full-stack developer who also works on UI/UX and visual design.</p>
-              <p>For Yiyo’s Corner, I built a website for customers and a separate register for the shop. On the CoopGuard team, I focused on the app’s interface, visual identity, and pitch materials. I like working on both sides of a project: what people see and what needs to happen behind the screen.</p>
+              <p>For Yiyo’s Corner, I built a customer website, an offline register with ingredient inventory, and a paperless loyalty system that synchronizes customer rewards. On the CoopGuard team, I focused on the app’s interface, visual identity, and pitch materials. I like working on both sides of a project: what people see and what needs to happen behind the screen.</p>
               <p>After graduation, I’m interested in junior full-stack and frontend roles where I can build software and contribute to interface design.</p>
             </div>
           </section>
@@ -81,7 +82,7 @@ export default function Home() {
               </div>
               <div className="featured-list">
                 {featuredProjects.map((project, index) => (
-                  <article className="featured" data-variant={index === 0 ? "lead" : "alternate"} key={project.slug} data-reveal>
+                  <article className="featured" data-variant={index % 2 === 0 ? "lead" : "alternate"} key={project.slug} data-reveal>
                     <Link href={`/projects/${project.slug}`} className="featured-picture" aria-label={`View ${project.name} project`}>
                       <ProjectMedia project={project} sizes="(max-width: 800px) 94vw, (max-width: 1320px) 58vw, 760px" />
                     </Link>
@@ -89,6 +90,7 @@ export default function Home() {
                       <p className="mono featured-label">Featured / {project.category} <span className="project-status" data-status={project.status}>{project.status}</span></p>
                       <h3>{project.name}</h3>
                       <p>{project.role}</p>
+                      {project.stack && <p className="mono featured-stack">{project.stack.slice(0, 4).join(" / ")}</p>}
                       <Link className="text-link mono" href={`/projects/${project.slug}`}>View project <ArrowUpRight size={17} aria-hidden="true" /></Link>
                     </div>
                   </article>
