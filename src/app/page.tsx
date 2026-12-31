@@ -18,6 +18,7 @@ const specialties = [
 const experience = [
   { title: "Give each role a different starting point", project: "CoopGuard", slug: "coopguard", body: "The farmer’s overview puts alerts above readings. The technician’s view starts with device setup, and the administrator’s starts with farm registration. Each screen gives its main task the most space instead of giving all three roles the same dashboard." },
   { title: "Keep an unfinished order from changing stock", project: "Yiyo’s Corner POS", slug: "yiyos-corner-pos", body: "At the register, an order can be put on hold and picked up later. I kept ingredient deductions tied to a completed sale so an unfinished cart doesn’t change the inventory count." },
+  { title: "Test a customer journey before releasing it", project: "Yiyo’s Corner Website", slug: "yiyos-corner-website", body: "The drink selector, menu search, prices and pickup flow were checked independently. The release preserved all 35 products, passed a Netlify preview, and was checked on the live site." },
   { title: "Clear the batch when the source changes", project: "MedSync", slug: "medsync", body: "A batch picked from one health center might not be available at another. I made the request form clear the old selection and reload availability whenever the source center changes." },
 ];
 
@@ -33,7 +34,7 @@ export default function Home() {
                 <h1 id="name"><span data-hero-enter>Justin</span><span data-hero-enter>Malate<span className="hero-period">.</span></span></h1>
                 <p data-hero-enter className="hero-role mono"><Braces size={18} aria-hidden="true" /> Full-stack developer</p>
                 <p data-hero-enter className="hero-intro">I design and build websites, apps, and the systems behind them.</p>
-                <div data-hero-enter><a className="action action-solid" href="#work">View my work <ArrowUpRight size={19} aria-hidden="true" /></a></div>
+                <div data-hero-enter className="hero-actions"><a className="action action-solid" href="#work">View my work <ArrowUpRight size={19} aria-hidden="true" /></a><a className="action action-outline" href="/justin-malate-resume.pdf"><FileText size={18} aria-hidden="true" /> View résumé</a></div>
               </div>
               <HeroArt />
             </div>
@@ -85,7 +86,7 @@ export default function Home() {
                       <ProjectMedia project={project} sizes="(max-width: 800px) 94vw, (max-width: 1320px) 58vw, 760px" />
                     </Link>
                     <div className="featured-copy">
-                      <p className="mono featured-label">Featured / {project.category}</p>
+                      <p className="mono featured-label">Featured / {project.category} <span className="project-status" data-status={project.status}>{project.status}</span></p>
                       <h3>{project.name}</h3>
                       <p>{project.role}</p>
                       <Link className="text-link mono" href={`/projects/${project.slug}`}>View project <ArrowUpRight size={17} aria-hidden="true" /></Link>
@@ -100,7 +101,7 @@ export default function Home() {
           <section className="shell section experience" id="experience" tabIndex={-1} aria-labelledby="experience-title">
             <div className="experience-intro" data-reveal>
               <h2 id="experience-title">Project experience<span>.</span></h2>
-              <p>Decisions I made and the problems they address.</p>
+              <p>Engineering decisions, quality checks, and the problems they address.</p>
             </div>
             <div className="experience-list" data-reveal>
               {experience.map((item) => (
