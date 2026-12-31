@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import medsyncInventory from "../../assets/medsync-inventory.webp";
 import register from "../../assets/yiyos-corner-register.png";
 import cafeWebsite from "../../assets/yiyos-corner-website.webp";
-import loyaltyCustomer from "../../assets/loyalty-customer-demo.webp";
+import loyaltyCustomer from "../../assets/loyalty-release-cover.webp";
 import coopguardPrototype from "../../assets/coopguard/software-prototype.webp";
 
 export const filters = ["All", "Web projects", "Android", "UI/UX"] as const;
@@ -17,7 +17,7 @@ export type Project = {
   slug: string;
   name: string;
   category: string;
-  status: "In use" | "Live" | "Project demo" | "Team prototype" | "Prototype";
+  status: "In use" | "Live" | "Released" | "Project demo" | "Team prototype" | "Prototype";
   filters: readonly Exclude<(typeof filters)[number], "All">[];
   headline?: string;
   description: string;
@@ -128,30 +128,33 @@ export const projects: readonly Project[] = [
   {
     slug: "yiyos-loyalty-card",
     name: "Yiyo’s Loyalty Card",
-    category: "Android & web prototype",
-    status: "Prototype",
+    category: "Android & customer web app",
+    status: "Released",
     filters: ["Android", "Web projects"],
-    headline: "Paperless loyalty stamps that can work on one offline cashier device.",
-    description: "Two separate prototypes explore a phone-only loyalty experience. Customers carry a saved QR card; a cashier looks up the card and awards a stamp only after a paid order. The online customer card shows sample progress, and the offline cashier pilot keeps test records locally.",
-    role: "I developed the prototype around a low-friction customer QR and a cashier-controlled stamp workflow.",
-    stack: ["JavaScript", "QR codes", "Service worker", "Local storage", "Android test build"],
+    headline: "One QR card, online or offline.",
+    description: "A completed paperless loyalty system for Yiyo’s Corner. The offline-first Android cashier creates and scans cards, records one stamp per customer per Philippine day after a paid order, and redeems ten stamps for an eligible drink. The live customer card shows the same synchronized balance, with no account or download required.",
+    role: "I built the customer and cashier experiences, connected the shared database, and iterated on the Android workflow through hands-on phone testing.",
+    stack: ["JavaScript", "Android WebView", "QR codes", "Supabase / PostgreSQL", "Service worker", "GitHub Pages"],
     image: {
       src: loyaltyCustomer,
-      alt: "Customer loyalty prototype with blue and yellow branding, four of five sample stamps, and a sample QR",
-      caption: "Customer-only preview with illustrative progress. This is not connected to a real balance or a live rewards program.",
+      alt: "Current customer and cashier interfaces showing sample stamp progress and daily-limit feedback",
+      caption: "Current customer and cashier interfaces captured from synthetic local QA fixtures; no real customer data.",
     },
     notes: [
-      { title: "Separation of roles", body: "The QR identifies the card, while staff record the paid order. The customer preview cannot award stamps." },
-      { title: "Offline-first experiment", body: "The browser cashier pilot stores cards and pretend order records locally. A separate Android test build adds backup, restore, and redemption flows." },
-      { title: "What still needs testing", body: "The two apps do not share balances yet. Physical-phone camera and backup checks, staff access, reliable syncing, and actual reward rules remain prerequisites for launch." },
+      { title: "One card, two experiences", body: "The same unique QR identifies the card online and at the counter. Customers can save the card in their browser or download a QR image; there is no signup. Only the cashier can record or redeem stamps." },
+      { title: "Offline-first architecture", body: "The standalone Android app keeps the authoritative ledger on one dedicated phone. It synchronizes to a separate Supabase database when connected. Read-only card tokens expose only the corresponding customer's balance; the cashier's private device credential is excluded from public code." },
+      { title: "Reward rule and release", body: "A globally unique paid order and one stamp per Philippine calendar day prevent repeat rewards. Ten stamps earn one eligible drink. The signed v1.0.4 APK is released on GitHub; the web card is live. The dedicated store phone needs configuration before real enrollment." },
     ],
     verification: [
-      { label: "Browser ledger", result: "Local tests passed for unique card issuance, no stamp on lookup, duplicate-order refusal, persistence after reopening and recovery from failed writes." },
-      { label: "Android test build", result: "Nine software tests passed, including redemption, backup validation and failure handling. Physical device checks remain pending." },
+      { label: "Real Android phone", result: "Camera scan, offline stamping and reopening, duplicate-order and daily-limit rejection, reward redemption, backup export/restore, and reconnect sync verified on the owner's personal test phone." },
+      { label: "Automated and database QA", result: "20 cashier tests and PostgreSQL integration/migration checks passed, including historical preservation, duplicate prevention, and the Manila midnight boundary." },
+      { label: "Customer card", result: "Five customer tests passed. The live card displayed the synchronized balance during testing; save, reopen and forget behaviors were verified in the published web app." },
     ],
     links: [
-      { label: "Online customer prototype source", href: "https://github.com/t9-14/Yiyos-Loyalty-Online" },
-      { label: "Offline browser cashier prototype source", href: "https://github.com/t9-14/Yiyos-Loyalty-Offline" },
+      { label: "Open the live customer card", href: "https://t9-14.github.io/Yiyos-Loyalty-Online/" },
+      { label: "Installable Android release v1.0.4", href: "https://github.com/t9-14/Yiyos-Loyalty-Offline/releases/tag/v1.0.4" },
+      { label: "Online customer source", href: "https://github.com/t9-14/Yiyos-Loyalty-Online" },
+      { label: "Offline Android source", href: "https://github.com/t9-14/Yiyos-Loyalty-Offline" },
       { label: "Related POS project", href: "/projects/yiyos-corner-pos" },
     ],
   },
