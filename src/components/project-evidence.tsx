@@ -1,7 +1,8 @@
 import stockRequest from "../../assets/medsync-stock-request-demo.webp";
 import mobileMenu from "../../assets/yiyos-corner-mobile-menu.webp";
 import mobileHero from "../../assets/yiyos-corner-mobile-hero.webp";
-import loyaltyCashier from "../../assets/loyalty-cashier-demo.webp";
+import loyaltyCustomer from "../../assets/loyalty-customer-v1.webp";
+import loyaltyCashier from "../../assets/loyalty-cashier-v1.webp";
 import CaseScreens, { type CaseScreen } from "./case-screens";
 
 const evidence: Readonly<Record<string, { title: string; text: string; screens: readonly CaseScreen[]; portrait?: boolean } | undefined>> = {
@@ -29,12 +30,17 @@ const evidence: Readonly<Record<string, { title: string; text: string; screens: 
     }],
   },
   "yiyos-loyalty-card": {
-    title: "Cashier-controlled stamping",
-    text: "A new disposable sample card starts at zero. The cashier records a pretend paid order to add one stamp. The browser pilot keeps this record locally.",
+    title: "Cashier-controlled stamps and redemptions",
+    text: "The cashier scans a customer QR and records a paid order. The app preserves the ledger when offline and refuses both reused order numbers and extra stamps on the same Philippine calendar day.",
+    portrait: true,
     screens: [{
+      image: loyaltyCustomer,
+      alt: "Current customer card showing four of ten sample stamps, private QR, save and refresh options",
+      caption: "Current web card with a synthetic QA response and disposable QR; no real customer data.",
+    }, {
       image: loyaltyCashier,
-      alt: "Offline browser cashier test showing one sample stamp, pretend order controls, and a disposable test QR",
-      caption: "Actual browser prototype capture using a disposable card and pretend paid order; no live customer data.",
+      alt: "Current cashier counter with blue and yellow branding, ten stamp spaces, paid order controls, and visible daily limit rejection",
+      caption: "Current Android cashier web UI captured from a disposable local QA fixture, with the daily limit warning visible. No real customer data.",
     }],
   },
 };
