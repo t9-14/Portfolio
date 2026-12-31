@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <article>
           <header className="detail-intro">
             <h1>{project.name}<span>.</span></h1>
-            <p className="mono detail-category">{project.category}</p>
+            <p className="mono detail-category">{project.category} <span className="project-status" data-status={project.status}>{project.status}</span></p>
             {project.headline && <p className="detail-headline">{project.headline}</p>}
           </header>
           <figure className="detail-figure">
@@ -59,6 +59,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.slug === "yiyos-corner-pos" && <PosCheckoutFlow />}
           {project.slug === "coopguard" && <CoopGuardWork />}
           <ProjectEvidence slug={project.slug} />
+          {project.verification && <section className="case-section project-verification" aria-labelledby="verification-title">
+            <div className="case-section-heading"><h2 id="verification-title">Testing &amp; verification</h2><p>Checks performed on the project and its test builds.</p></div>
+            <ul>{project.verification.map(({ label, result }) => <li key={label}><h3>{label}</h3><p>{result}</p></li>)}</ul>
+          </section>}
           <Link className="text-link mono detail-back" href="/#project-index"><ArrowLeft size={16} aria-hidden="true" /> Back to project index</Link>
         </article>
       </main>

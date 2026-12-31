@@ -34,7 +34,7 @@ export default function ProjectGallery() {
                 <div className="gallery-caption">
                   <div>
                     <h4>{project.name}</h4>
-                    <p className="mono">{project.category}</p>
+                    <p className="mono gallery-meta">{project.category} <span className="project-status" data-status={project.status}>{project.status}</span></p>
                     <p className="gallery-role">{project.role}</p>
                   </div>
                   <ArrowUpRight size={21} aria-hidden="true" />

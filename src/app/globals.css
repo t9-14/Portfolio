@@ -300,3 +300,24 @@ button:not(:disabled) { cursor: pointer; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .featured-picture:hover img, .gallery-link:hover img { transform: none; }
 }
+
+/* Portfolio evidence refresh: use the existing visual system. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+.project-status { display: inline-flex; align-items: center; border: 1px solid var(--control-line); color: var(--muted); border-radius: 2px; padding: 0.18rem 0.48rem; font: 550 0.66rem/1.4 var(--mono); white-space: nowrap; }
+.project-status[data-status="Live"], .project-status[data-status="In use"] { color: var(--mint); border-color: #5d7764; }
+.project-status[data-status="Prototype"], .project-status[data-status="Team prototype"] { color: var(--lilac); border-color: #756180; }
+.featured-label, .gallery-meta, .detail-category { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.project-media[data-project="yiyos-loyalty-card"] { background: #dce9f7; }
+.project-media[data-project="yiyos-loyalty-card"] img { object-fit: contain; }
+.case-screens[data-layout="portrait"]:has(figure:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 350px)); gap: clamp(1rem,3vw,2rem); justify-content: center; }
+.project-verification ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; list-style:none; margin-top:1.5rem; }
+.project-verification li { padding:1.25rem; border:1px solid var(--line); background:var(--surface); }
+.project-verification li h3 { color:var(--mint); font-size:1.12rem; font-weight:700; margin-bottom:0.65rem; }
+.project-verification li p { color:var(--muted); line-height:1.6; }
+@media(max-width:680px) { .case-screens[data-layout="portrait"]:has(figure:nth-child(2)) { grid-template-columns:minmax(0,350px); } .hero-actions .action{min-height:48px;} }
+/* Ensure portrait evidence is not clipped by the fixed-aspect media grid. */
+.project-media[data-project="yiyos-loyalty-card"], .detail-figure .project-media { position: relative; }
+.project-media[data-project="yiyos-loyalty-card"] img, .detail-figure .project-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.detail-figure:has(.project-media[data-project="yiyos-loyalty-card"]) { max-width:560px; margin-inline:auto; }
+.detail-figure .project-media[data-project="yiyos-loyalty-card"] { height:min(72svh,690px); aspect-ratio:auto; }
+.case-screens[data-layout="portrait"]:has(figure:nth-child(2)) { max-width:740px; }
