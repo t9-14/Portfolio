@@ -133,7 +133,7 @@ export const projects: readonly Project[] = [
     filters: ["Android", "Web projects"],
     headline: "One QR card, online or offline.",
     description: "A completed paperless loyalty system for Yiyo’s Corner. The offline-first Android cashier creates and scans cards, records one stamp per customer per Philippine day after a paid order, and redeems ten stamps for an eligible drink. The live customer card shows the same synchronized balance, with no account or download required.",
-    role: "I built the customer and cashier experiences, connected the shared database, and iterated on the Android workflow through hands-on phone testing.",
+    role: "I built an offline Android cashier and a live customer card with QR identity, database sync, and duplicate-stamp safeguards.",
     stack: ["JavaScript", "Android WebView", "QR codes", "Supabase / PostgreSQL", "Service worker", "GitHub Pages"],
     image: {
       src: loyaltyCustomer,
@@ -143,12 +143,12 @@ export const projects: readonly Project[] = [
     notes: [
       { title: "One card, two experiences", body: "The same unique QR identifies the card online and at the counter. Customers can save the card in their browser or download a QR image; there is no signup. Only the cashier can record or redeem stamps." },
       { title: "Offline-first architecture", body: "The standalone Android app keeps the authoritative ledger on one dedicated phone. It synchronizes to a separate Supabase database when connected. Read-only card tokens expose only the corresponding customer's balance; the cashier's private device credential is excluded from public code." },
-      { title: "Reward rule and release", body: "A globally unique paid order and one stamp per Philippine calendar day prevent repeat rewards. Ten stamps earn one eligible drink. The signed v1.0.4 APK is released on GitHub; the web card is live. The dedicated store phone needs configuration before real enrollment." },
+      { title: "Reward rule and release", body: "A globally unique paid order and one stamp per Philippine calendar day prevent repeat rewards. Ten stamps earn one eligible drink. The signed v1.0.4 APK is released on GitHub; the web card is live. The dedicated café phone has been set up and confirmed working by the owner." },
     ],
     verification: [
       { label: "Real Android phone", result: "Camera scan, offline stamping and reopening, duplicate-order and daily-limit rejection, reward redemption, backup export/restore, and reconnect sync verified on the owner's personal test phone." },
       { label: "Automated and database QA", result: "20 cashier tests and PostgreSQL integration/migration checks passed, including historical preservation, duplicate prevention, and the Manila midnight boundary." },
-      { label: "Customer card", result: "Five customer tests passed. The live card displayed the synchronized balance during testing; save, reopen and forget behaviors were verified in the published web app." },
+      { label: "Customer card", result: "Seven customer tests passed, including the revised compact mobile card and reward-ready guidance. The live card displayed the synchronized balance during testing; save, reopen and forget behaviors were verified in the published web app. The revised UI was checked at phone widths from 320 to 430 pixels." },
     ],
     links: [
       { label: "Open the live customer card", href: "https://t9-14.github.io/Yiyos-Loyalty-Online/" },
@@ -160,4 +160,4 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter(({ slug }) => ["yiyos-corner-pos", "yiyos-corner-website"].includes(slug));
+export const featuredProjects = ["yiyos-corner-pos", "yiyos-loyalty-card", "yiyos-corner-website"].flatMap((slug) => projects.filter((project) => project.slug === slug));
